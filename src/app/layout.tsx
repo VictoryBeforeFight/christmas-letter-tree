@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Jua, Gowun_Dodum, Geist_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import Snowfall from "@/components/Snowfall";
 import "./globals.css";
 
@@ -36,6 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div className="relative z-10 flex flex-1 flex-col animate-fade-in">
           {children}
         </div>
+        <Analytics />
       </body>
     </html>
   );
