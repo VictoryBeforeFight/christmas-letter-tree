@@ -1,26 +1,34 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0b1f17;
+  --foreground: #f3f1e7;
+  --accent: #c0392b;
+  --accent-gold: #d4af37;
+  --panel: #10281e;
+  --panel-border: #1e4030;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-accent-gold: var(--accent-gold);
+  --color-panel: var(--panel);
+  --color-panel-border: var(--panel-border);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.05) 0, transparent 2px),
+    radial-gradient(circle at 80% 10%, rgba(255, 255, 255, 0.06) 0, transparent 2px),
+    radial-gradient(circle at 60% 70%, rgba(255, 255, 255, 0.04) 0, transparent 2px),
+    radial-gradient(circle at 35% 85%, rgba(255, 255, 255, 0.05) 0, transparent 2px),
+    radial-gradient(circle at 90% 60%, rgba(255, 255, 255, 0.04) 0, transparent 2px);
+  background-size: 180px 180px, 220px 220px, 260px 260px, 200px 200px, 240px 240px;
 }
