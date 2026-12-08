@@ -24,9 +24,16 @@ export default async function PublicTreePage({
         <p className="mt-3 text-sm text-foreground/80">
           {tree.owner_name}님이 12월 25일 00시에 읽게 될 거예요. 🎄
         </p>
+
+        <a
+          href="/"
+          className="mt-8 inline-block w-full max-w-xs rounded-lg bg-accent px-4 py-2.5 text-center text-sm font-semibold text-white transition hover:opacity-90"
+        >
+          나도 내 트리 만들기 🎄
+        </a>
         <a
           href={`/t/${slug}`}
-          className="mt-6 text-sm underline text-accent-gold"
+          className="mt-4 text-sm underline text-accent-gold"
         >
           편지 한 장 더 달기
         </a>
