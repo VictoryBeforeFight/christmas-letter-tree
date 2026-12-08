@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { cookies } from "next/headers";
 import { addLetter, createTree, getTreeBySlug } from "@/lib/db";
 
 export async function createTreeAction(formData: FormData) {
@@ -9,7 +10,17 @@ export async function createTreeAction(formData: FormData) {
     throw new Error("이름을 입력해주세요.");
   }
   const tree = await createTree(ownerName.slice(0, 40));
-  redirect(`/t/${tree.slug}/${tree.secret}?new=1`);
+
+  const cookieStore = await cookies();
+  cookieStore.set(`owner_${tree.slug}`, tree.secret, {
+    httpOnly: true,
+    secure: true,
+    sameSite: "lax",
+    path: `/t/${tree.slug}`,
+    maxAge: 60 * 60 * 24 * 400,
+  });
+
+  redirect(`/t/${tree.slug}?new=1`);
 }
 
 export async function submitLetterAction(formData: FormData) {

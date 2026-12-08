@@ -1,20 +1,112 @@
 import { notFound } from "next/navigation";
-import { getTreeBySlug } from "@/lib/db";
+import { cookies, headers } from "next/headers";
+import { getTreeBySlug, getLetters, countLetters } from "@/lib/db";
+import { getUnlockDate, isUnlocked } from "@/lib/unlock";
 import { submitLetterAction } from "@/app/actions";
+import Countdown from "@/components/Countdown";
+import OrnamentTree from "@/components/OrnamentTree";
 
-export default async function PublicTreePage({
+export default async function TreePage({
   params,
   searchParams,
 }: {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ sent?: string }>;
+  searchParams: Promise<{ new?: string; sent?: string }>;
 }) {
   const { slug } = await params;
-  const { sent } = await searchParams;
+  const { new: isNew, sent } = await searchParams;
   const tree = await getTreeBySlug(slug);
   if (!tree) notFound();
 
+  const cookieStore = await cookies();
+  const isOwner = cookieStore.get(`owner_${slug}`)?.value === tree.secret;
+
+  if (isOwner) {
+    const h = await headers();
+    const host = h.get("host") ?? "";
+    const proto = h.get("x-forwarded-proto") ?? "http";
+    const shareUrl = `${proto}://${host}/t/${slug}`;
+
+    const unlocked = isUnlocked();
+    const count = await countLetters(tree.id);
+    const letters = unlocked ? await getLetters(tree.id) : [];
+    const unlockIso = getUnlockDate().toISOString();
+
+    return (
+      <main className="flex flex-1 flex-col items-center px-6 py-16">
+        <div className="w-full max-w-lg">
+          <div className="text-center mb-8">
+            <div className="text-6xl mb-4">🎄</div>
+            <h1 className="text-2xl font-bold text-accent-gold">
+              {tree.owner_name}의 편지함
+            </h1>
+          </div>
+
+          {isNew === "1" && (
+            <div className="mb-6 rounded-2xl border border-accent-gold bg-panel p-5 text-sm">
+              <p className="font-semibold text-accent-gold mb-3">
+                🎁 트리가 만들어졌어요! 이 링크를 친구들에게 공유하세요.
+              </p>
+              <code className="block break-all rounded-lg bg-background px-3 py-2 text-xs">
+                {shareUrl}
+              </code>
+              <p className="mt-3 text-xs text-foreground/60">
+                이 브라우저에서는 자동으로 트리 주인으로 기억돼요. 같은
+                링크를 열어보는 다른 사람에게는 편지 쓰는 화면이 보여요.
+              </p>
+            </div>
+          )}
+
+          {!unlocked ? (
+            <div className="rounded-2xl border border-panel-border bg-panel p-8 text-center">
+              <p className="text-sm text-foreground/80">
+                아직 열어볼 수 없어요. 12월 25일 00시(KST)에 공개돼요.
+              </p>
+              <div className="mt-6">
+                <Countdown unlockIso={unlockIso} />
+              </div>
+              <div className="mt-6">
+                <OrnamentTree count={count} />
+              </div>
+              <p className="mt-2 text-sm text-accent-gold">
+                편지 {count}개가 트리에 걸렸어요 🎀
+              </p>
+            </div>
+          ) : (
+            <div className="space-y-4">
+              <div className="rounded-2xl border border-panel-border bg-panel p-6 text-center">
+                <OrnamentTree count={letters.length} />
+                <p className="mt-2 text-sm text-accent-gold">
+                  메리 크리스마스! 편지 {letters.length}개가 도착했어요 🎅
+                </p>
+              </div>
+              {letters.length === 0 && (
+                <p className="text-center text-sm text-foreground/60">
+                  아직 도착한 편지가 없어요.
+                </p>
+              )}
+              {letters.map((letter) => (
+                <div
+                  key={letter.id}
+                  className="rounded-2xl border border-panel-border bg-panel p-5"
+                >
+                  <p className="text-sm font-semibold text-accent-gold">
+                    {letter.is_anonymous ? "익명" : letter.author_name}
+                  </p>
+                  <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed">
+                    {letter.message}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </main>
+    );
+  }
+
   if (sent === "1") {
+    const count = await countLetters(tree.id);
     return (
       <main className="flex flex-1 flex-col items-center justify-center px-6 py-16 text-center">
         <div className="text-6xl mb-4">💌</div>
@@ -23,6 +115,13 @@ export default async function PublicTreePage({
         </h1>
         <p className="mt-3 text-sm text-foreground/80">
           {tree.owner_name}님이 12월 25일 00시에 읽게 될 거예요. 🎄
+        </p>
+
+        <div className="mt-6">
+          <OrnamentTree count={count} />
+        </div>
+        <p className="mt-2 text-sm text-accent-gold">
+          지금까지 {count}개의 편지가 모였어요
         </p>
 
         <a

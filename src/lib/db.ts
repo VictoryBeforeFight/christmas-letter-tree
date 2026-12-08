@@ -50,18 +50,6 @@ export async function getTreeBySlug(slug: string): Promise<Tree | undefined> {
   return rows[0];
 }
 
-export async function getTreeBySlugAndSecret(
-  slug: string,
-  secret: string
-): Promise<Tree | undefined> {
-  const sql = getSql();
-  const rows = (await sql`
-    SELECT id, slug, secret, owner_name, created_at FROM trees
-    WHERE slug = ${slug} AND secret = ${secret}
-  `) as Tree[];
-  return rows[0];
-}
-
 export async function addLetter(
   treeId: string,
   authorName: string | null,
