@@ -23,6 +23,29 @@ export async function createTreeAction(formData: FormData) {
   redirect(`/t/${tree.slug}?new=1`);
 }
 
+export async function loginOwnerAction(formData: FormData) {
+  const slug = String(formData.get("slug") ?? "").trim();
+  const code = String(formData.get("code") ?? "")
+    .trim()
+    .replace(/[\s-]/g, "");
+
+  const tree = await getTreeBySlug(slug);
+  if (!tree || !code || tree.secret !== code) {
+    redirect(`/t/${slug}?loginError=1`);
+  }
+
+  const cookieStore = await cookies();
+  cookieStore.set(`owner_${slug}`, tree.secret, {
+    httpOnly: true,
+    secure: true,
+    sameSite: "lax",
+    path: `/t/${slug}`,
+    maxAge: 60 * 60 * 24 * 400,
+  });
+
+  redirect(`/t/${slug}`);
+}
+
 export async function submitLetterAction(formData: FormData) {
   const slug = String(formData.get("slug") ?? "");
   const message = String(formData.get("message") ?? "").trim();

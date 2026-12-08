@@ -29,11 +29,33 @@ function randomCode(bytes: number) {
   return crypto.randomBytes(bytes).toString("base64url");
 }
 
+// Crockford-style base32 (no '-', '_', or ambiguous I/L/O/U) so the secret
+// can double as a login code people type by hand without ambiguity.
+const SECRET_ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+function randomSecret(bytes: number) {
+  const buf = crypto.randomBytes(bytes);
+  let bits = 0;
+  let value = 0;
+  let out = "";
+  for (const byte of buf) {
+    value = (value << 8) | byte;
+    bits += 8;
+    while (bits >= 5) {
+      out += SECRET_ALPHABET[(value >>> (bits - 5)) & 31];
+      bits -= 5;
+    }
+  }
+  if (bits > 0) {
+    out += SECRET_ALPHABET[(value << (5 - bits)) & 31];
+  }
+  return out;
+}
+
 export async function createTree(ownerName: string): Promise<Tree> {
   const sql = getSql();
   const id = crypto.randomUUID();
   const slug = randomCode(5);
-  const secret = randomCode(12);
+  const secret = randomSecret(12);
   const rows = (await sql`
     INSERT INTO trees (id, slug, secret, owner_name)
     VALUES (${id}, ${slug}, ${secret}, ${ownerName})

@@ -2,19 +2,23 @@ import { notFound } from "next/navigation";
 import { cookies, headers } from "next/headers";
 import { getTreeBySlug, getLetters, countLetters } from "@/lib/db";
 import { getUnlockDate, isUnlocked } from "@/lib/unlock";
-import { submitLetterAction } from "@/app/actions";
+import { submitLetterAction, loginOwnerAction } from "@/app/actions";
 import Countdown from "@/components/Countdown";
 import OrnamentTree from "@/components/OrnamentTree";
+
+function formatCode(secret: string) {
+  return secret.match(/.{1,4}/g)?.join("-") ?? secret;
+}
 
 export default async function TreePage({
   params,
   searchParams,
 }: {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ new?: string; sent?: string }>;
+  searchParams: Promise<{ new?: string; sent?: string; loginError?: string }>;
 }) {
   const { slug } = await params;
-  const { new: isNew, sent } = await searchParams;
+  const { new: isNew, sent, loginError } = await searchParams;
   const tree = await getTreeBySlug(slug);
   if (!tree) notFound();
 
@@ -54,8 +58,29 @@ export default async function TreePage({
                 이 브라우저에서는 자동으로 트리 주인으로 기억돼요. 같은
                 링크를 열어보는 다른 사람에게는 편지 쓰는 화면이 보여요.
               </p>
+              <p className="mt-4 font-semibold text-accent-gold text-xs">
+                🔑 다른 기기(핸드폰, 다른 브라우저 등)에서도 편지함을
+                열어보려면 이 로그인 코드를 꼭 저장해두세요. 쿠키가
+                지워지면 이 코드가 없으면 복구할 수 없어요.
+              </p>
+              <code className="mt-2 block break-all rounded-lg bg-background px-3 py-2 text-sm tracking-wider text-accent-gold">
+                {formatCode(tree.secret)}
+              </code>
             </div>
           )}
+
+          <details className="mb-6 rounded-xl border border-panel-border bg-panel/60 px-4 py-3 text-xs text-foreground/70">
+            <summary className="cursor-pointer select-none font-medium text-foreground/80">
+              🔑 다른 기기 로그인 코드 다시 보기
+            </summary>
+            <p className="mt-2">
+              이 코드를 다른 기기의 같은 링크({shareUrl})에서 "내 트리인가요?
+              로그인" 화면에 입력하면 그 기기에서도 주인으로 인식돼요.
+            </p>
+            <code className="mt-2 block break-all rounded-lg bg-background px-3 py-2 text-sm tracking-wider text-accent-gold">
+              {formatCode(tree.secret)}
+            </code>
+          </details>
 
           {!unlocked ? (
             <div className="rounded-2xl border border-panel-border bg-gradient-to-b from-panel to-[#0c2018] p-8 text-center shadow-xl shadow-black/40 ring-1 ring-accent-gold/10">
@@ -215,6 +240,35 @@ export default async function TreePage({
             트리에 편지 달기 🎀
           </button>
         </form>
+
+        <details
+          open={loginError === "1" || undefined}
+          className="mt-6 rounded-xl border border-panel-border bg-panel/60 px-4 py-3 text-xs text-foreground/70"
+        >
+          <summary className="cursor-pointer select-none font-medium text-foreground/80">
+            🔑 내가 만든 트리인가요? 로그인
+          </summary>
+          {loginError === "1" && (
+            <p className="mt-3 text-accent">
+              코드가 올바르지 않아요. 다시 확인해주세요.
+            </p>
+          )}
+          <form action={loginOwnerAction} className="mt-3 space-y-2">
+            <input type="hidden" name="slug" value={slug} />
+            <input
+              name="code"
+              type="text"
+              placeholder="로그인 코드 입력"
+              className="w-full rounded-lg border border-panel-border bg-background px-3 py-2 text-xs tracking-wider outline-none transition-colors focus:border-accent-gold"
+            />
+            <button
+              type="submit"
+              className="w-full rounded-lg bg-panel-border/60 px-3 py-2 text-xs font-semibold transition-colors hover:bg-panel-border"
+            >
+              로그인
+            </button>
+          </form>
+        </details>
       </div>
     </main>
   );
