@@ -5,11 +5,13 @@ export default function Home() {
     <main className="flex flex-1 flex-col items-center justify-center px-6 py-16">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <div className="text-6xl mb-4">🎄</div>
-          <h1 className="text-3xl font-bold text-accent-gold">
+          <div className="text-7xl mb-4 drop-shadow-[0_4px_10px_rgba(0,0,0,0.4)]">
+            🎄
+          </div>
+          <h1 className="text-4xl font-heading text-accent-gold drop-shadow-[0_2px_6px_rgba(212,175,55,0.35)]">
             크리스마스 편지 트리
           </h1>
-          <p className="mt-3 text-sm leading-relaxed text-foreground/80">
+          <p className="mt-4 text-sm leading-relaxed text-foreground/80">
             나만의 트리를 만들고 링크를 친구들에게 보내보세요.
             <br />
             이름을 남기든 익명으로 남기든, 모두가 편지를 달아줄 수 있어요.
@@ -24,7 +26,7 @@ export default function Home() {
 
         <form
           action={createTreeAction}
-          className="rounded-2xl border border-panel-border bg-panel p-6 shadow-lg"
+          className="rounded-2xl border border-panel-border bg-gradient-to-b from-panel to-[#0c2018] p-6 shadow-xl shadow-black/40 ring-1 ring-accent-gold/10"
         >
           <label
             htmlFor="ownerName"
@@ -39,11 +41,11 @@ export default function Home() {
             required
             maxLength={40}
             placeholder="예: 민지"
-            className="w-full rounded-lg border border-panel-border bg-background px-4 py-2.5 text-sm outline-none focus:border-accent-gold"
+            className="w-full rounded-lg border border-panel-border bg-background px-4 py-2.5 text-sm outline-none transition-colors focus:border-accent-gold"
           />
           <button
             type="submit"
-            className="mt-4 w-full rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
+            className="mt-4 w-full rounded-xl bg-gradient-to-b from-accent to-accent-dark px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-accent/30 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-accent/40 active:translate-y-0"
           >
             내 트리 만들기 🎁
           </button>

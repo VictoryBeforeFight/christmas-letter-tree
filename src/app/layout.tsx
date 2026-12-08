@@ -1,9 +1,17 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Jua, Gowun_Dodum, Geist_Mono } from "next/font/google";
+import Snowfall from "@/components/Snowfall";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const jua = Jua({
+  variable: "--font-jua",
+  weight: "400",
+  subsets: ["latin"],
+});
+
+const gowunDodum = Gowun_Dodum({
+  variable: "--font-gowun",
+  weight: "400",
   subsets: ["latin"],
 });
 
@@ -21,10 +29,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="ko"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${jua.variable} ${gowunDodum.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[var(--background)] text-[var(--foreground)]">
-        {children}
+      <body className="relative min-h-full flex flex-col bg-[var(--background)] text-[var(--foreground)] font-body">
+        <Snowfall />
+        <div className="relative z-10 flex flex-1 flex-col animate-fade-in">
+          {children}
+        </div>
       </body>
     </html>
   );

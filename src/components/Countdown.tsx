@@ -31,19 +31,24 @@ export default function Countdown({ unlockIso }: { unlockIso: string }) {
   }, [target]);
 
   const cell = (value: number, label: string) => (
-    <div className="flex flex-col items-center">
-      <span className="text-3xl font-bold tabular-nums text-accent-gold">
-        {String(value).padStart(2, "0")}
-      </span>
+    <div className="flex flex-col items-center gap-1.5">
+      <div className="rounded-xl border border-accent-gold/20 bg-background/60 px-3 py-2 shadow-inner shadow-black/40">
+        <span className="text-3xl font-heading tabular-nums text-accent-gold">
+          {String(value).padStart(2, "0")}
+        </span>
+      </div>
       <span className="text-xs text-foreground/60">{label}</span>
     </div>
   );
 
   return (
-    <div className="flex items-center justify-center gap-4">
+    <div className="flex items-center justify-center gap-2.5">
       {cell(parts.days, "일")}
+      <span className="mb-5 text-xl text-accent-gold/40">:</span>
       {cell(parts.hours, "시간")}
+      <span className="mb-5 text-xl text-accent-gold/40">:</span>
       {cell(parts.minutes, "분")}
+      <span className="mb-5 text-xl text-accent-gold/40">:</span>
       {cell(parts.seconds, "초")}
     </div>
   );

@@ -37,13 +37,13 @@ export default async function TreePage({
         <div className="w-full max-w-lg">
           <div className="text-center mb-8">
             <div className="text-6xl mb-4">🎄</div>
-            <h1 className="text-2xl font-bold text-accent-gold">
+            <h1 className="text-3xl font-heading text-accent-gold drop-shadow-[0_2px_6px_rgba(212,175,55,0.3)]">
               {tree.owner_name}의 편지함
             </h1>
           </div>
 
           {isNew === "1" && (
-            <div className="mb-6 rounded-2xl border border-accent-gold bg-panel p-5 text-sm">
+            <div className="mb-6 rounded-2xl border border-accent-gold/60 bg-gradient-to-b from-panel to-[#0c2018] p-5 text-sm shadow-lg shadow-black/30">
               <p className="font-semibold text-accent-gold mb-3">
                 🎁 트리가 만들어졌어요! 이 링크를 친구들에게 공유하세요.
               </p>
@@ -58,7 +58,7 @@ export default async function TreePage({
           )}
 
           {!unlocked ? (
-            <div className="rounded-2xl border border-panel-border bg-panel p-8 text-center">
+            <div className="rounded-2xl border border-panel-border bg-gradient-to-b from-panel to-[#0c2018] p-8 text-center shadow-xl shadow-black/40 ring-1 ring-accent-gold/10">
               <p className="text-sm text-foreground/80">
                 아직 열어볼 수 없어요. 12월 25일 00시(KST)에 공개돼요.
               </p>
@@ -74,7 +74,7 @@ export default async function TreePage({
             </div>
           ) : (
             <div className="space-y-4">
-              <div className="rounded-2xl border border-panel-border bg-panel p-6 text-center">
+              <div className="rounded-2xl border border-panel-border bg-gradient-to-b from-panel to-[#0c2018] p-6 text-center shadow-xl shadow-black/40 ring-1 ring-accent-gold/10">
                 <OrnamentTree count={letters.length} />
                 <p className="mt-2 text-sm text-accent-gold">
                   메리 크리스마스! 편지 {letters.length}개가 도착했어요 🎅
@@ -88,7 +88,7 @@ export default async function TreePage({
               {letters.map((letter) => (
                 <div
                   key={letter.id}
-                  className="rounded-2xl border border-panel-border bg-panel p-5"
+                  className="rounded-2xl border border-panel-border bg-panel p-5 shadow-lg shadow-black/20"
                 >
                   <p className="text-sm font-semibold text-accent-gold">
                     {letter.is_anonymous ? "익명" : letter.author_name}
@@ -109,8 +109,10 @@ export default async function TreePage({
     const count = await countLetters(tree.id);
     return (
       <main className="flex flex-1 flex-col items-center justify-center px-6 py-16 text-center">
-        <div className="text-6xl mb-4">💌</div>
-        <h1 className="text-2xl font-bold text-accent-gold">
+        <div className="text-6xl mb-4 drop-shadow-[0_4px_10px_rgba(0,0,0,0.4)]">
+          💌
+        </div>
+        <h1 className="text-3xl font-heading text-accent-gold drop-shadow-[0_2px_6px_rgba(212,175,55,0.3)]">
           편지를 트리에 달았어요!
         </h1>
         <p className="mt-3 text-sm text-foreground/80">
@@ -126,7 +128,7 @@ export default async function TreePage({
 
         <a
           href="/"
-          className="mt-8 inline-block w-full max-w-xs rounded-lg bg-accent px-4 py-2.5 text-center text-sm font-semibold text-white transition hover:opacity-90"
+          className="mt-8 inline-block w-full max-w-xs rounded-xl bg-gradient-to-b from-accent to-accent-dark px-4 py-3 text-center text-sm font-semibold text-white shadow-lg shadow-accent/30 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-accent/40"
         >
           나도 내 트리 만들기 🎄
         </a>
@@ -144,8 +146,10 @@ export default async function TreePage({
     <main className="flex flex-1 flex-col items-center justify-center px-6 py-16">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <div className="text-6xl mb-4">🎄</div>
-          <h1 className="text-2xl font-bold text-accent-gold">
+          <div className="text-7xl mb-4 drop-shadow-[0_4px_10px_rgba(0,0,0,0.4)]">
+            🎄
+          </div>
+          <h1 className="text-3xl font-heading text-accent-gold drop-shadow-[0_2px_6px_rgba(212,175,55,0.3)]">
             {tree.owner_name}의 크리스마스 트리
           </h1>
           <p className="mt-3 text-sm text-foreground/80">
@@ -157,7 +161,7 @@ export default async function TreePage({
 
         <form
           action={submitLetterAction}
-          className="rounded-2xl border border-panel-border bg-panel p-6 shadow-lg space-y-4"
+          className="rounded-2xl border border-panel-border bg-gradient-to-b from-panel to-[#0c2018] p-6 shadow-xl shadow-black/40 ring-1 ring-accent-gold/10 space-y-4"
         >
           <input type="hidden" name="slug" value={slug} />
 
@@ -174,7 +178,7 @@ export default async function TreePage({
               type="text"
               maxLength={40}
               placeholder="이름 (익명이면 비워두세요)"
-              className="w-full rounded-lg border border-panel-border bg-background px-4 py-2.5 text-sm outline-none focus:border-accent-gold"
+              className="w-full rounded-lg border border-panel-border bg-background px-4 py-2.5 text-sm outline-none transition-colors focus:border-accent-gold"
             />
             <label className="mt-2 flex items-center gap-2 text-xs text-foreground/70">
               <input
@@ -200,13 +204,13 @@ export default async function TreePage({
               maxLength={2000}
               rows={6}
               placeholder="따뜻한 한마디를 남겨주세요 🎁"
-              className="w-full rounded-lg border border-panel-border bg-background px-4 py-2.5 text-sm outline-none focus:border-accent-gold"
+              className="w-full rounded-lg border border-panel-border bg-background px-4 py-2.5 text-sm outline-none transition-colors focus:border-accent-gold"
             />
           </div>
 
           <button
             type="submit"
-            className="w-full rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
+            className="w-full rounded-xl bg-gradient-to-b from-accent to-accent-dark px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-accent/30 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-accent/40 active:translate-y-0"
           >
             트리에 편지 달기 🎀
           </button>
