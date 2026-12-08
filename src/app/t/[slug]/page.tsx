@@ -182,6 +182,12 @@ export default async function TreePage({
             <br />
             편지는 12월 25일 00시에 공개돼요.
           </p>
+          <a
+            href="/"
+            className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-accent-gold/40 px-4 py-1.5 text-xs font-medium text-accent-gold transition-colors hover:bg-accent-gold/10"
+          >
+            🎄 나도 내 트리 만들기
+          </a>
         </div>
 
         <form
